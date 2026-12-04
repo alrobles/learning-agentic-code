@@ -3,6 +3,10 @@
 Hands-on, numbered tasks. **Do them in order** — each one uses the output of the previous. You drive
 Hermes; the exercises are the scaffolding for the [full development lifecycle](../docs/02-lifecycle.md).
 
+> **Each exercise has a matching GitHub issue** labeled `start-here` (plus a course map at
+> [issue #1](https://github.com/alrobles/learning-agentic-code/issues/1)). Work the issue, open a PR
+> with `Closes #<issue>`, and get reviewed. That is the loop.
+
 ## How exercises work
 
 1. Create a branch: `git checkout -b ex04-yourname` (or fork the repo).
