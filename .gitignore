@@ -1,0 +1,35 @@
+# Secrets and local noise
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Hermes local state
+.hermes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and outputs (keep large data out of git)
+data/
+*.csv
+*.parquet
+*.fastq
+*.bam
+*.vcf
+*.sif
+out/
+output/
+work/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
