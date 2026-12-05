@@ -16,29 +16,37 @@ coordinate quality of a dataset before analysing it.
 ```
 species,lat,lon,year
 Quercus robur,45.1,-93.2,2019
+Quercus robur,45.2,-93.1,2020
 Pinus sylvestris,,,2020
-Betula pendula,45.4,-93.5,2019
 ```
 
 ## Outputs
 
 - Format: CSV written to stdout, with a header line.
 - Columns: `species`, `total`, `coords`, `missing`.
+- `total` = every row for that species (including rows without coordinates).
+- `coords` = rows for that species with both `lat` and `lon` non-empty.
+- `missing` = `total - coords`.
 - Rows sorted by `total` descending; ties broken alphabetically by `species`.
-- A row whose `lat` or `lon` is empty is **not** counted in `total`; it is counted only in `missing`.
 - Example of the exact output for the input above:
 
 ```
 species,total,coords,missing
-Betula pendula,1,1,0
-Quercus robur,1,1,0
-Pinus sylvestris,0,0,1
+Quercus robur,2,2,0
+Pinus sylvestris,1,0,1
 ```
+
+## Constraints
+
+- Language / runtime: Python 3.11+.
+- Dependencies: standard library only (`csv`, `sys`); no pandas, no third-party packages.
+- Interface: one executable file run as `python summarize.py <arquivo.csv>`. No importable API required.
+- Environment: no network, no writing to disk, no environment variables. Must behave the same on
+  Linux, macOS and Windows.
+- Determinism: the same input produces the same output bytes, in the same order.
 
 ## Open questions
 
-- `TBD` `total` and `coords` are now identical by construction (a row without coordinates counts in
-  neither). Keep both columns, or drop one?
 - `TBD` Does a species whose rows are *all* missing coordinates appear in the output (as
   `0,0,n`), as `Pinus sylvestris` does above?
 - `TBD` Exit code and message to stderr when the file is missing or the header does not match.
