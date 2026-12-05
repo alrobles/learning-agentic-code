@@ -8,9 +8,10 @@ coordinate quality of a dataset before analysing it.
 
 ## Inputs
 
-- Format: a dataframe of species occurrences (in-memory table), not a file path.
+- Format: a CSV file, passed as a path on the command line (parsed with the stdlib `csv` module; no
+  pandas, no dataframe in the API).
 - Fields: `species` (str), `lat` (float), `lon` (float), `year` (int).
-- Example (3 lines of real CSV, which is what the dataframe is loaded from):
+- Example (3 lines of real CSV):
 
 ```
 species,lat,lon,year
@@ -21,23 +22,23 @@ Betula pendula,45.4,-93.5,2019
 
 ## Outputs
 
-- Format: a table, one row per species (written to stdout).
-- Columns: species name, total number of occurrences, total number of coordinates, total number of
-  missing coordinates.
+- Format: CSV written to stdout, with a header line.
+- Columns: `species`, `total`, `coords`, `missing`.
+- Rows sorted by `total` descending; ties broken alphabetically by `species`.
+- A row whose `lat` or `lon` is empty is **not** counted in `total`; it is counted only in `missing`.
 - Example of the exact output for the input above:
 
 ```
-species            total  coords  missing
-Betula pendula         1       1        0
-Pinus sylvestris       1       0        1
-Quercus robur          1       1        0
+species,total,coords,missing
+Betula pendula,1,1,0
+Quercus robur,1,1,0
+Pinus sylvestris,0,0,1
 ```
 
 ## Open questions
 
-- `TBD` Input unit: the text says "a dataframe", the running example says "a CSV file". Does
-  `summarize.py` take a path and build the frame (stdlib `csv`), or does the summary live as a
-  function over a dataframe (needs pandas)?
-- `TBD` Sort order of the output rows (alphabetical, as illustrated, or by total descending).
-- `TBD` Output rendering: fixed-width text as illustrated, or CSV with a header line.
-- `TBD` Does a row with missing coordinates still count in "total number of occurrences"?
+- `TBD` `total` and `coords` are now identical by construction (a row without coordinates counts in
+  neither). Keep both columns, or drop one?
+- `TBD` Does a species whose rows are *all* missing coordinates appear in the output (as
+  `0,0,n`), as `Pinus sylvestris` does above?
+- `TBD` Exit code and message to stderr when the file is missing or the header does not match.
