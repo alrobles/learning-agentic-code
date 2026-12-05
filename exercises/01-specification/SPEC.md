@@ -77,6 +77,14 @@ Pinus sylvestris,,,2020
 Done means: the output matches the block above byte for byte, exit code is 0, and nothing is written
 to stderr.
 
-## Open questions
+## Failure modes
 
-- `TBD` Exit code and message to stderr when the file is missing or the header does not match.
+| Situation | Expected behaviour |
+|---|---|
+| Input file does not exist | exit 2; stderr `error: cannot open <path>`; nothing on stdout |
+| Header is not `species,lat,lon,year` | exit 2; stderr `error: expected header species,lat,lon,year`; nothing on stdout |
+| Row has the wrong number of columns | exit 2; stderr names the line number; nothing on stdout |
+| `lat` or `lon` is not a number (`abc`) | exit 2; stderr names the line number; nothing on stdout |
+| `lat` or `lon` is empty | not an error: counts in `total`, not in `coords` |
+| Duplicate rows | counted twice; no de-duplication |
+| CSV with header only, no rows | header line on stdout only; exit 0 |
