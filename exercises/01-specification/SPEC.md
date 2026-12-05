@@ -45,6 +45,13 @@ Pinus sylvestris,1,0,1
   Linux, macOS and Windows.
 - Determinism: the same input produces the same output bytes, in the same order.
 
+## Non-goals
+
+- Does not validate taxonomy or correct species names: the `species` string is accepted as written.
+- Does not detect or repair wrong coordinates (e.g. `lat=999`, |lon| > 180): only an empty `lat` or
+  `lon` counts as missing.
+- Does not plot maps or produce figures.
+
 ## Open questions
 
 - `TBD` Does a species whose rows are *all* missing coordinates appear in the output (as
