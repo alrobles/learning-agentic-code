@@ -28,6 +28,7 @@ Pinus sylvestris,,,2020
 - `coords` = rows for that species with both `lat` and `lon` non-empty.
 - `missing` = `total - coords`.
 - Rows sorted by `total` descending; ties broken alphabetically by `species`.
+- A species whose rows are all missing coordinates still appears, with `coords = 0`.
 - Example of the exact output for the input above:
 
 ```
@@ -52,8 +53,30 @@ Pinus sylvestris,1,0,1
   `lon` counts as missing.
 - Does not plot maps or produce figures.
 
+## Definition of done
+
+From a fresh clone, with `sample.csv` next to the script:
+
+```
+$ cd exercises/01-specification/solution
+$ python summarize.py sample.csv
+species,total,coords,missing
+Quercus robur,2,2,0
+Pinus sylvestris,1,0,1
+```
+
+`sample.csv` is exactly:
+
+```
+species,lat,lon,year
+Quercus robur,45.1,-93.2,2019
+Quercus robur,45.2,-93.1,2020
+Pinus sylvestris,,,2020
+```
+
+Done means: the output matches the block above byte for byte, exit code is 0, and nothing is written
+to stderr.
+
 ## Open questions
 
-- `TBD` Does a species whose rows are *all* missing coordinates appear in the output (as
-  `0,0,n`), as `Pinus sylvestris` does above?
 - `TBD` Exit code and message to stderr when the file is missing or the header does not match.
